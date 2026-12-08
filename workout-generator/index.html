@@ -1,54 +1,56 @@
-<!doctype html>
-<html lang="he" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html lang="he" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>מחולל אימוני יסודי</title>
 <style>
-:root{--b:#2457d6;--bg:#f5f7fa;--text:#172033;--muted:#687386;--line:#e1e6ee}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text)}
-main{max-width:760px;margin:auto;padding:18px 14px 90px}h1{font-size:26px;margin:0 0 4px}.sub{color:var(--muted);margin:0 0 18px}
-.card{background:white;border:1px solid var(--line);border-radius:18px;padding:15px;margin:10px 0}
-label{display:block;font-weight:800;margin-bottom:8px}.row{display:flex;gap:8px}
-input{flex:1;min-width:0;font:inherit;font-size:19px;padding:14px;border:1px solid #cbd3df;border-radius:13px}
-button{font:inherit;cursor:pointer}.primary{border:0;background:var(--b);color:white;border-radius:13px;padding:14px 18px;font-weight:900}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}.chip{border:1px solid #d8e0ec;background:white;border-radius:999px;padding:8px 12px;font-weight:800}
-.hint,.meta{font-size:13px;color:var(--muted);line-height:1.45}.hint{margin-top:8px}.err{display:none;background:#fff0ef;color:#b42318;padding:10px;border-radius:10px;margin-top:10px;font-weight:800}.err.on{display:block}
-.exercise{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:start}.num{width:34px;height:34px;border-radius:10px;background:#edf3ff;color:var(--b);display:grid;place-items:center;font-weight:900}
-.kind{font-size:13px;color:var(--muted);font-weight:800}.name{font-size:18px;font-weight:900;margin-top:3px;line-height:1.35}
-.swap{border:1px solid #d5dbe4;background:white;border-radius:9px;padding:7px 9px;font-weight:800}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.secondary,.save{border-radius:13px;padding:13px;font-weight:900}.secondary{border:1px solid #cbd3df;background:white}.save{border:0;background:#166534;color:white}
-.empty{background:white;border:1px dashed #cbd3df;border-radius:18px;padding:30px;text-align:center;color:var(--muted)}
-.panel{display:none}.panel.on{display:block}.stat,.hist{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;margin:8px 0}.bar{height:8px;background:#eef1f4;border-radius:99px;margin:8px 0}.bar i{display:block;height:100%;background:var(--b);border-radius:99px}
-nav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));gap:6px}
-nav button{border:0;background:transparent;padding:10px;border-radius:10px;font-weight:900;color:var(--muted)}nav button.on{background:#edf3ff;color:var(--b)}
-@media(max-width:520px){.row{display:grid}.primary{width:100%}.actions{grid-template-columns:1fr}.exercise{grid-template-columns:34px 1fr auto}}
-</style>
-</head>
-<body>
+*{box-sizing:border-box}body{margin:0;background:#f7f8fa;color:#172033;font-family:Arial,sans-serif}
+main{max-width:720px;margin:auto;padding:20px 14px 60px}
+h1{margin:0 0 16px;font-size:28px}
+.box{background:#fff;border:1px solid #e3e7ee;border-radius:18px;padding:16px;box-shadow:0 1px 3px #0000000a}
+label{display:block;font-weight:800;margin-bottom:8px}
+.row{display:grid;grid-template-columns:1fr auto;gap:8px}
+input{min-width:0;padding:15px;border:1px solid #cbd3df;border-radius:13px;font:inherit;font-size:19px}
+button{font:inherit;cursor:pointer}.primary{border:0;background:#2457d6;color:white;border-radius:13px;padding:14px 18px;font-weight:900}
+.quick{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.quick button{border:1px solid #dbe2ec;background:#fff;border-radius:999px;padding:7px 11px;font-weight:800}
+.err{display:none;background:#fff0ef;color:#b42318;border-radius:10px;padding:10px;margin-top:10px;font-weight:800}.err.on{display:block}
+.toolbar{display:flex;justify-content:flex-end;margin:10px 0 2px}.dataBtn{border:0;background:transparent;color:#5d6a7d;font-weight:800;padding:7px}
+.empty{margin-top:14px;padding:30px;text-align:center;color:#6b7280;background:white;border:1px dashed #ccd3dd;border-radius:18px}
+.exercise{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:start;background:#fff;border:1px solid #e3e7ee;border-radius:16px;padding:14px;margin:9px 0}
+.num{width:32px;height:32px;border-radius:10px;background:#edf3ff;color:#2457d6;display:grid;place-items:center;font-weight:900}
+.kind{font-size:12px;color:#6b7280;font-weight:800}.name{font-size:18px;font-weight:900;line-height:1.35;margin-top:3px}
+.swap{border:1px solid #d7dde6;background:#fff;border-radius:9px;padding:6px 9px;font-weight:800}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.again,.save{border-radius:13px;padding:13px;font-weight:900}.again{border:1px solid #cbd3df;background:#fff}.save{border:0;background:#166534;color:#fff}
+.modal{display:none;position:fixed;inset:0;background:#0008;padding:18px;z-index:20}.modal.on{display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#f7f8fa;width:min(720px,100%);max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:15px}
+.sheetHead{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-15px;background:#f7f8fa;padding:10px 0;z-index:2}
+.close{border:1px solid #d6dbe3;background:white;border-radius:10px;padding:8px 11px;font-weight:800}
+.tabs{display:flex;gap:7px;margin-bottom:10px}.tabs button{flex:1;border:1px solid #d6dbe3;background:#fff;border-radius:10px;padding:9px;font-weight:800}.tabs button.on{background:#edf3ff;color:#2457d6;border-color:#bfd0ff}
+.datapanel{display:none}.datapanel.on{display:block}.stat,.hist{background:white;border:1px solid #e3e7ee;border-radius:14px;padding:12px;margin:8px 0}
+.bar{height:8px;background:#eef1f4;border-radius:99px;margin:8px 0}.bar i{display:block;height:100%;background:#2457d6;border-radius:99px}
+.muted{font-size:12px;color:#6b7280;line-height:1.45}
+@media(max-width:520px){.row{grid-template-columns:1fr}.primary{width:100%}.actions{grid-template-columns:1fr}.quick{display:none}}
+</style></head><body>
 <main>
-<h1>מחולל אימוני יסודי</h1><p class="sub">כותבים נושא — ומקבלים אימון שלם</p>
-
-<section id="gen" class="panel on">
-<div class="card">
-<label for="topic">נושא האימון</label>
+<h1>מחולל אימון</h1>
+<div class="box">
+<label for="topic">מה הנושא?</label>
 <div class="row"><input id="topic" placeholder="למשל: תחתית" autocomplete="off"><button id="build" class="primary">בנה אימון</button></div>
-<div id="chips" class="chips"></div>
-<div class="hint">אפשר גם שני נושאים: תחתית + הגשה</div>
-<div id="err" class="err">כתוב אחד מהנושאים: תחתית, עילית, הנחתה, חסימה או הגשה.</div>
+<div class="quick" id="quick"></div>
+<div id="err" class="err">כתוב: תחתית, עילית, הנחתה, חסימה או הגשה.</div>
 </div>
-<div id="out"><div class="empty">בחר או כתוב נושא ולחץ <b>בנה אימון</b>.</div></div>
-</section>
-
-<section id="stats" class="panel"><h2>סטטיסטיקה</h2><div id="statsOut"></div><div class="hint">הנתונים מתעדכנים רק אחרי לחיצה על „שמור אימון” ונשמרים בדפדפן של המכשיר.</div></section>
-<section id="history" class="panel"><h2>אימונים שמורים</h2><button id="clear" class="secondary">נקה היסטוריה</button><div id="histOut"></div></section>
+<div class="toolbar"><button id="dataBtn" class="dataBtn">📊 נתונים</button></div>
+<div id="out"><div class="empty">כתוב נושא ולחץ <b>בנה אימון</b>.</div></div>
 </main>
 
-<nav><button data-tab="gen" class="on">🏐 מחולל</button><button data-tab="stats">📊 סטטיסטיקה</button><button data-tab="history">🗂️ היסטוריה</button></nav>
+<div id="modal" class="modal">
+<div class="sheet">
+<div class="sheetHead"><h2 style="margin:0">נתונים</h2><button id="close" class="close">סגור</button></div>
+<div class="tabs"><button data-p="stats" class="on">סטטיסטיקה</button><button data-p="hist">היסטוריה</button></div>
+<div id="stats" class="datapanel on"></div><div id="hist" class="datapanel"></div>
+</div></div>
 
 <script>
 const TOPICS=["תחתית","עילית","הנחתה","חסימה","הגשה"];
-const WARMUPS=["תפוס את הכדור","Home Run","מרוץ טבעות","מרוץ חישוקים","כתפיים–ברכיים–כדור","מסלול ילדים","מרוץ מריצות","21","כדוריד","מרוץ שקים","גניבת האוצר","תופסת זנבות","תופסת שרשרת","תופסת קפואה","שני כדורים באוויר – Chaos","מלך המגרש 1×1 בתפיסה","תופסת כדור (Powerball Tag)","מרוץ מטרות","גאוסטינג (Jousting)","תופסת חציית הנהר","תופסת כרישים עם כדורים","תופסת בסיסים","תופסת שליחים","תופסת הצלה עם כדור","תופסת קווים","מסלול בלון – לא לתת לבלון ליפול","הזאב והכבש"];
+const W=["תפוס את הכדור","Home Run","מרוץ טבעות","מרוץ חישוקים","כתפיים–ברכיים–כדור","מסלול ילדים","מרוץ מריצות","21","כדוריד","מרוץ שקים","גניבת האוצר","תופסת זנבות","תופסת שרשרת","תופסת קפואה","שני כדורים באוויר – Chaos","מלך המגרש 1×1 בתפיסה","תופסת כדור (Powerball Tag)","מרוץ מטרות","גאוסטינג (Jousting)","תופסת חציית הנהר","תופסת כרישים עם כדורים","תופסת בסיסים","תופסת שליחים","תופסת הצלה עם כדור","תופסת קווים","מסלול בלון – לא לתת לבלון ליפול","הזאב והכבש"];
 const DB={
 "תחתית":{
 i:["לאנץ׳ — רגל שמאל קדימה","תחתיות מספסל","קיר זוויות","תחתית בעמידה","תחתית בסקוואט עמוק","תחתית צידית","נפילה פסיבית לעמידת מוצא וקבלת תחתית","חישוק","ברכיים","תחתית מכדור גבוה","כדור טניס בין האמות"],
@@ -74,51 +76,33 @@ g:["חסימה מול הנחתה מעמדה משתנה","חסימה מול מס�
 i:["עמידת מוצא של סרב","רק מרפק","רק כף יד","רק זריקה","יד פוגעת בכדור מוחזק"],
 f:["תנועת סרב מלאה עם צעד — ללא כדור","מרפק ואז כף יד — בלי צעד","מרפק + כף יד + פגיעה בקיר","זריקה + תפיסה מעל הראש","צעד + מכה בכדור מוחזק"],
 c:["סרבים בזוגות, כל הצלחה צעד אחורה","סרבים על קיר בהתרחקות — עם זריקה","זריקה עם צעד לשמור את הכדור על הקיר","ימין–שמאל, זריקה, מכה"],
-g:["לאחר מאמץ — ספרינט ואז סרב","סרבים מחוץ לאזור הקבלה והכרזה לאן נותנים סרב","10 קלים, 5 בינוניים, 3 קשים","סרבים למטרה מסומנת","הכרזות — עמדה או עומק","סרב עמוד","סרב לשחקן מסומן","סרב לשינוי כיוון","סרב תחת לחץ ניקוד","שני סרבים רצופים למטרות שונות","סרב ואז הצלת כדור"]}
-};
-const MINI=[
-["תחתית לכיסא",["תחתית"]],["עילית לכיסא",["עילית"]],["מלך המגרש יחידים",TOPICS],["מלך המגרש זוגות",TOPICS],["כדורעף הקפצות כל המגרש",TOPICS],["כדורעף טניס",TOPICS],["שפיגל נגיעה",TOPICS],["שפיגל תולעת דוחפת",TOPICS]
-];
+g:["לאחר מאמץ — ספרינט ואז סרב","סרבים מחוץ לאזור הקבלה והכרזה לאן נותנים סרב","10 קלים, 5 בינוניים, 3 קשים","סרבים למטרה מסומנת","הכרזות — עמדה או עומק","סרב עמוד","סרב לשחקן מסומן","סרב לשינוי כיוון","סרב תחת לחץ ניקוד","שני סרבים רצופים למטרות שונות","סרב ואז הצלת כדור"]}};
+const MINI=[["תחתית לכיסא",["תחתית"]],["עילית לכיסא",["עילית"]],["מלך המגרש יחידים",TOPICS],["מלך המגרש זוגות",TOPICS],["כדורעף הקפצות כל המגרש",TOPICS],["כדורעף טניס",TOPICS],["שפיגל נגיעה",TOPICS],["שפיגל תולעת דוחפת",TOPICS]];
 const END=["1 על 1 — משחק רגיל במגרש מצומצם","2 על 2 — משחק זוגות במגרש מצומצם","3 על 3 — משחק שלשות","4 על 4 — משחק רביעיות","5 על 5 — משחק כמעט מלא","6 על 6 — משחק מלא"];
-const ALIASES={"תחתית":["תחתית","קבלה"],"עילית":["עילית","מסירה"],"הנחתה":["הנחתה","התקפה"],"חסימה":["חסימה","בלוק"],"הגשה":["הגשה","סרב"]};
-let current=null,last={};const $=s=>document.querySelector(s),rnd=a=>a[Math.floor(Math.random()*a.length)];
+const A={"תחתית":["תחתית","קבלה"],"עילית":["עילית","מסירה"],"הנחתה":["הנחתה","התקפה"],"חסימה":["חסימה","בלוק"],"הגשה":["הגשה","סרב"]};
+let cur=null,last={};const q=s=>document.querySelector(s),rnd=a=>a[Math.floor(Math.random()*a.length)];
 function pick(a,k){let x=rnd(a),n=0;while(a.length>1&&x===last[k]&&n++<8)x=rnd(a);last[k]=x;return x}
-function topics(s){return TOPICS.filter(t=>ALIASES[t].some(a=>(s||"").includes(a)))}
+function detect(s){return TOPICS.filter(t=>A[t].some(a=>(s||"").includes(a)))}
 function build(){
- const ts=topics($("#topic").value);if(!ts.length){$("#err").classList.add("on");return}$("#err").classList.remove("on");
+ const ts=detect(q("#topic").value);if(!ts.length){q("#err").classList.add("on");return}q("#err").classList.remove("on");
  const t=i=>ts[i%ts.length],mp=MINI.filter(m=>ts.some(x=>m[1].includes(x))).map(m=>m[0]);
- current={topics:ts,date:new Date().toISOString(),items:[
- ["משחק חימום","חימום",pick(WARMUPS,"w")],
- ["תרגיל מבודד",t(0),pick(DB[t(0)].i,"i"+t(0))],
- ["תרגיל מקובע",t(1),pick(DB[t(1)].f,"f"+t(1))],
- ["משחקון","משחקון",pick(mp,"m")],
- ["תרגיל מורכב",t(2),pick(DB[t(2)].c,"c"+t(2))],
- ["מצב משחק",t(3),pick(DB[t(3)].g,"g"+t(3))],
- ["משחק סיום","משחק",pick(END,"end")]
- ]};render();
+ cur={topics:ts,date:new Date().toISOString(),items:[
+ ["משחק חימום","חימום",pick(W,"w")],["תרגיל מבודד",t(0),pick(DB[t(0)].i,"i"+t(0))],["תרגיל מקובע",t(1),pick(DB[t(1)].f,"f"+t(1))],
+ ["משחקון","משחקון",pick(mp,"m")],["תרגיל מורכב",t(2),pick(DB[t(2)].c,"c"+t(2))],["מצב משחק",t(3),pick(DB[t(3)].g,"g"+t(3))],["משחק סיום","משחק",pick(END,"e")]};render();
 }
-function swap(i){
- const x=current.items[i],type=x[0],tp=x[1];
- if(type==="משחק חימום")x[2]=pick(WARMUPS,"w");
- else if(type==="משחקון"){const mp=MINI.filter(m=>current.topics.some(t=>m[1].includes(t))).map(m=>m[0]);x[2]=pick(mp,"m")}
- else if(type==="משחק סיום")x[2]=pick(END,"end");
- else{const key={"תרגיל מבודד":"i","תרגיל מקובע":"f","תרגיל מורכב":"c","מצב משחק":"g"}[type];x[2]=pick(DB[tp][key],key+tp)}
- render();
-}
-function render(){
- $("#out").innerHTML="<h2>אימון: "+current.topics.join(" + ")+"</h2>"+current.items.map((x,i)=>`<div class="card exercise"><div class="num">${i+1}</div><div><div class="kind">${x[0]}${["חימום","משחקון","משחק"].includes(x[1])?"":" · "+x[1]}</div><div class="name">${x[2]}</div></div><button class="swap" onclick="swap(${i})">החלף</button></div>`).join("")+`<div class="actions"><button class="secondary" onclick="build()">אימון אחר</button><button class="save" onclick="saveWorkout()">שמור אימון</button></div>`;
-}
-function hist(){try{return JSON.parse(localStorage.getItem("elementaryWorkoutHistory")||"[]")}catch{return[]}}
-function saveWorkout(){const h=hist();h.unshift({...current,saved:new Date().toISOString()});localStorage.setItem("elementaryWorkoutHistory",JSON.stringify(h.slice(0,300)));alert("האימון נשמר והסטטיסטיקה עודכנה");drawStats();drawHist()}
-function drawStats(){
- const h=hist(),c=Object.fromEntries(TOPICS.map(t=>[t,0])),lastd={};h.forEach(w=>(w.topics||[]).forEach(t=>{c[t]++;if(!lastd[t])lastd[t]=w.saved||w.date}));
- const mx=Math.max(1,...Object.values(c));$("#statsOut").innerHTML='<div class="card"><b>'+h.length+'</b> אימונים שמורים</div>'+TOPICS.map(t=>`<div class="stat"><b>${t}</b> — ${c[t]} אימונים<div class="bar"><i style="width:${100*c[t]/mx}%"></i></div><div class="meta">פעם אחרונה: ${lastd[t]?new Date(lastd[t]).toLocaleDateString("he-IL"):"עדיין לא"}</div></div>`).join("");
-}
-function drawHist(){const h=hist();$("#histOut").innerHTML=h.length?h.map(w=>`<div class="hist"><b>${w.topics.join(" + ")}</b><div class="meta">${new Date(w.saved||w.date).toLocaleString("he-IL")}</div><div class="meta" style="margin-top:6px">${w.items.map(i=>i[2]).join(" · ")}</div></div>`).join(""):'<div class="empty">עוד לא שמרת אימונים.</div>'}
-$("#chips").innerHTML=TOPICS.map(t=>'<button class="chip">'+t+'</button>').join("");[...$("#chips").children].forEach(b=>b.onclick=()=>$("#topic").value=b.textContent);
-$("#build").onclick=build;$("#topic").onkeydown=e=>{if(e.key==="Enter")build()};
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id===b.dataset.tab));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));if(b.dataset.tab==="stats")drawStats();if(b.dataset.tab==="history")drawHist()});
-$("#clear").onclick=()=>{if(confirm("למחוק את כל ההיסטוריה והסטטיסטיקה?")){localStorage.removeItem("elementaryWorkoutHistory");drawStats();drawHist()}};
-drawStats();drawHist();
-</script>
-</body></html>
+function swap(i){const x=cur.items[i],type=x[0],tp=x[1];
+ if(type==="משחק חימום")x[2]=pick(W,"w");else if(type==="משחקון")x[2]=pick(MINI.filter(m=>cur.topics.some(t=>m[1].includes(t))).map(m=>m[0]),"m");
+ else if(type==="משחק סיום")x[2]=pick(END,"e");else{const k={"תרגיל מבודד":"i","תרגיל מקובע":"f","תרגיל מורכב":"c","מצב משחק":"g"}[type];x[2]=pick(DB[tp][k],k+tp)}render()}
+function render(){q("#out").innerHTML="<h2>אימון: "+cur.topics.join(" + ")+"</h2>"+cur.items.map((x,i)=>`<div class="exercise"><div class="num">${i+1}</div><div><div class="kind">${x[0]}${["חימום","משחקון","משחק"].includes(x[1])?"":" · "+x[1]}</div><div class="name">${x[2]}</div></div><button class="swap" onclick="swap(${i})">החלף</button></div>`).join("")+`<div class="actions"><button class="again" onclick="build()">אימון אחר</button><button class="save" onclick="save()">שמור אימון</button></div>`}
+function getH(){try{return JSON.parse(localStorage.getItem("elemWorkout")||"[]")}catch{return[]}}
+function save(){const h=getH();h.unshift({...cur,saved:new Date().toISOString()});localStorage.setItem("elemWorkout",JSON.stringify(h.slice(0,300)));alert("האימון נשמר");drawData()}
+function drawData(){const h=getH(),c=Object.fromEntries(TOPICS.map(t=>[t,0])),lastD={};h.forEach(w=>(w.topics||[]).forEach(t=>{c[t]++;if(!lastD[t])lastD[t]=w.saved||w.date}));const mx=Math.max(1,...Object.values(c));
+q("#stats").innerHTML='<div class="stat"><b>'+h.length+'</b> אימונים שמורים</div>'+TOPICS.map(t=>`<div class="stat"><b>${t}</b> — ${c[t]}<div class="bar"><i style="width:${100*c[t]/mx}%"></i></div><div class="muted">פעם אחרונה: ${lastD[t]?new Date(lastD[t]).toLocaleDateString("he-IL"):"עדיין לא"}</div></div>`).join("");
+q("#hist").innerHTML=h.length?h.map(w=>`<div class="hist"><b>${w.topics.join(" + ")}</b><div class="muted">${new Date(w.saved||w.date).toLocaleString("he-IL")}</div><div class="muted" style="margin-top:5px">${w.items.map(i=>i[2]).join(" · ")}</div></div>`).join(""):'<div class="hist">עוד אין אימונים שמורים.</div>'}
+q("#quick").innerHTML=TOPICS.map(t=>'<button>'+t+'</button>').join("");[...q("#quick").children].forEach(b=>b.onclick=()=>q("#topic").value=b.textContent);
+q("#build").onclick=build;q("#topic").onkeydown=e=>{if(e.key==="Enter")build()};
+q("#dataBtn").onclick=()=>{drawData();q("#modal").classList.add("on")};q("#close").onclick=()=>q("#modal").classList.remove("on");
+q("#modal").onclick=e=>{if(e.target===q("#modal"))q("#modal").classList.remove("on")};
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));q("#stats").classList.toggle("on",b.dataset.p==="stats");q("#hist").classList.toggle("on",b.dataset.p==="hist")});
+drawData();
+</script></body></html>
