@@ -17,12 +17,13 @@
 
 .workout-tabs{display:flex;gap:10px;margin:0 0 17px;direction:rtl}.workout-tabs a{flex:1;display:flex;align-items:center;justify-content:center;min-height:50px;padding:10px 12px;border:1px solid #3a536d;border-radius:14px;background:#14253b;color:#d5e6fb;font-weight:800;text-decoration:none}.workout-tabs a[aria-current="page"]{background:#b7f05a;border-color:#b7f05a;color:#16210b}.workout-tabs a:focus-visible{outline:3px solid #79d9f8;outline-offset:2px}
 .workout-tabs a{font-size:clamp(11px,2.9vw,14px);padding:9px 5px}
+@media(max-width:650px){.workout-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header><div><div class="brand">BEN TRAINING / VOICE COACH</div><div class="subbrand">Workout Timer · Three-Round Routine</div></div><button class="settings-btn" id="editButton">⚙ Edit Rounds & Exercises</button></header>
-<nav class="workout-tabs" aria-label="Workout selection" dir="rtl"><a href="./index.html" aria-current="page">אימון אחד</a><a href="./workout-2.html">אימון שתיים</a><a href="./jump-attack.html">Jump Attack</a></nav>
+<nav class="workout-tabs" aria-label="Workout selection" dir="rtl"><a href="./index.html" aria-current="page">אימון אחד</a><a href="./workout-2.html">אימון שתיים</a><a href="./jump-attack.html">Jump Attack</a><a href="./animal-full-body.html">Animal Full Body</a></nav>
 <section class="quicksettings" aria-label="Round count"><div><strong>🔁 How many rounds per sequence?</strong><small>Three rounds per sequence by default. You can customize each round independently.</small></div><div class="quickrow"><label for="globalSets">Rounds</label><input id="globalSets" aria-label="Rounds per sequence" type="number" inputmode="numeric" min="1" max="12" step="1" value="3"><button id="applyAllSets" type="button">✓ Apply to Both Sequences</button></div></section><button type="button" class="editor-shortcut" id="editQuickButton">✏️ Add or Edit Exercises in Any Round</button>
 <section class="main" aria-label="Workout timer">
 <div class="topline"><span id="sequenceTag" class="pill accent">Sequence 1</span><span id="setTag" class="pill">Round 1 of 3</span><span id="exerciseTag" class="pill">Exercise 1 of 6</span></div>
