@@ -42,7 +42,8 @@
 <dialog id="settingsDialog" aria-label="Workout settings"><div class="dlg-head"><h2>⚙ Edit Rounds & Exercises</h2><button class="btn" style="min-height:42px;padding:0 14px" id="closeButton">Close</button></div><div class="dlg-scroll"><p class="hint" style="margin-top:0">Each sequence has rounds, and every round has its own editable exercise list. Change exercise names and durations; add, remove and reorder exercises. Click Save Changes when finished.</p><div id="editorContent"></div><div class="editor-duration"><span>⏱ Estimated workout duration (reps use adjustable time estimates)</span><strong id="editDuration">—</strong></div><div class="group"><h3>Audio & Display</h3><label class="toggle"><input type="checkbox" id="editVoice"> Spoken workout cues in English</label><label class="toggle"><input type="checkbox" id="editCountdownVoice"> Spoken 3–2–1 countdown near the end of each exercise and rest</label><label class="toggle"><input type="checkbox" id="editAnnounceSets"> Announce the round number at the start of every round</label><label class="toggle"><input type="checkbox" id="editCountdown10"> Announce when 10 seconds remain</label></div><button id="restoreButton" class="btn alt" style="width:100%;margin-bottom:10px">Restore Default Workout</button></div><div class="dlg-foot"><button class="btn alt" id="cancelButton">Cancel</button><button class="btn prime" id="saveButton">Save Changes</button></div></dialog>
 <script>
 (()=>{'use strict';
-const STORAGE='ben_workout_timer_jump_attack_combined_v1';
+const STORAGE='ben_workout_timer_jump_attack_combined_v2';
+const PREVIOUS_STORAGE='ben_workout_timer_jump_attack_combined_v1';
 const $=id=>document.getElementById(id);
 const copy=x=>JSON.parse(JSON.stringify(x));
 const ex=(name,seconds)=>({name,seconds});
@@ -50,7 +51,7 @@ const group=(name,items,sets=3,rest=60)=>({name,rest,sets:Array.from({length:set
 const rep=(name,reps,seconds=45)=>({name,reps,seconds,kind:'reps'});
 const hold=(name,seconds)=>({name,seconds,transitionAfter:0});
 const once=(name,items)=>({...group(name,items,1,0),fixedOnce:true});
-const prep=()=>once('Fire Hydrants — Once',[rep('Fire Hydrants — 10 forward, 10 backward, 10 sideways, each leg',60,180)]);
+const prep=()=>once('Fire Hydrants — Once',[rep('Fire Hydrants — 10 forward, 10 backward, 10 sideways, each leg',60,60)]);
 const hips=()=>once('Hip Flexor Stretch — Once',[ex('Hip Flexor Stretch — Right',30),ex('Hip Flexor Stretch — Left',30)]);
 
 const blocks=[
@@ -74,7 +75,18 @@ const DEFAULTS={sequences:[
 const num=(x,min,max,def)=>{if(x===null||x===undefined||String(x).trim()==='')return def;const n=Number(x);return Number.isFinite(n)?Math.min(max,Math.max(min,Math.round(n))):def};
 function validConfig(x){return x&&Array.isArray(x.sequences)&&x.sequences.length>0&&x.sequences.length<=8&&x.sequences.every(s=>s&&typeof s.name==='string'&&Array.isArray(s.groups)&&s.groups.length>0&&s.groups.length<=40&&s.groups.every(g=>g&&typeof g.name==='string'&&g.name.trim().length>0&&Array.isArray(g.sets)&&g.sets.length>0&&g.sets.length<=12&&g.sets.every(set=>Array.isArray(set)&&set.length>0&&set.length<=30&&set.every(e=>typeof e.name==='string'&&e.name.trim().length>0&&Number.isFinite(e.seconds)&&e.seconds>=5&&e.seconds<=1800&&(!e.kind||e.kind==='work'||e.kind==='reps')&&(e.kind!=='reps'||(Number.isInteger(e.reps)&&e.reps>=1&&e.reps<=1000))))))}
 
-function load(){try{const saved=JSON.parse(localStorage.getItem(STORAGE));if(validConfig(saved))return saved}catch(e){}return copy(DEFAULTS)}
+function load(){try{
+ const saved=JSON.parse(localStorage.getItem(STORAGE));if(validConfig(saved))return saved;
+ const previous=JSON.parse(localStorage.getItem(PREVIOUS_STORAGE));
+ if(validConfig(previous)){
+  const migrated=copy(previous);
+  migrated.sequences.forEach(s=>s.groups.forEach(g=>g.sets.forEach(set=>set.forEach(e=>{
+   if(e.kind==='reps'&&e.name.startsWith('Fire Hydrants')&&e.seconds===180)e.seconds=60;
+  }))));
+  try{localStorage.setItem(STORAGE,JSON.stringify(migrated))}catch(e){}
+  return migrated;
+ }
+}catch(e){}return copy(DEFAULTS)}
 let config=load(),draft=null,stages=[],index=0,secsRemaining=0,mode='idle',deadline=0,handle=null,audioCtx=null,wakeLock=null,recognition=null,micEnabled=false,lastCommand=0,lastTickWhole=null;
 function persist(){try{localStorage.setItem(STORAGE,JSON.stringify(config))}catch(e){}}
 function fmt(n){n=Math.max(0,Math.ceil(n));const h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60;return h?`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`:`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`}
